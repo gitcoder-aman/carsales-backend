@@ -20,6 +20,24 @@ spring:
       max-file-size: 5MB
       max-request-size: 5MB
 
+  ai:
+    model:
+      chat: openai
+      embedding: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+    openai:
+      api-key: ${OPEN_ROUTER_API_KEY}
+      base-url: https://openrouter.ai/api/v1
+      timeout: 5m
+      chat:
+        options:
+          model: nvidia/nemotron-3.5-super-vl:free # Fast & balanced coding model (alternatives: baidu/ernie-5.5-flash-preview:free, particle-ai/particle-1:free)
+          temperature: 0.0
+
 #  ai:
 #    ollama:
 #      base-url: http://localhost:11434
@@ -27,16 +45,16 @@ spring:
 #        options:
 #          model: llama3
 
-  ai:
+#  ai:
 #    openai:
 #      enabled: false
 #
 #    ollama:
 #      enabled: false
 
-    google:
-      genai:
-        api-key: ${GEMINI_API_KEY}
-        chat:
-          options:
-            model: ${GEMINI_MODEL}
+#    google:
+#      genai:
+#        api-key: ${GEMINI_API_KEY}
+#        chat:
+#          options:
+#            model: ${GEMINI_MODEL}

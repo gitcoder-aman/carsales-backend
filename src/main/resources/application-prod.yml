@@ -13,18 +13,37 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
   ai:
-#    ollama:
-#      base-url: ${OLLAMA_BASE_URL}
-#      chat:
-#        options:
-#          model: llama3
+    model:
+      chat: openai
+      embedding: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+    openai:
+      api-key: ${OPEN_ROUTER_API_KEY}
+      base-url: https://openrouter.ai/api/v1
+      timeout: 5m
+      chat:
+        options:
+          model: ${OPEN_ROUTER_MODEL} # Fast & balanced coding model (alternatives: baidu/ernie-5.5-flash-preview:free, particle-ai/particle-1:free)
+          temperature: 0.0
 
-    google:
-      genai:
-        api-key: ${GEMINI_API_KEY}
-        chat:
-          options:
-            model: ${GEMINI_MODEL}
+#  ai:
+##    ollama:
+##      base-url: ${OLLAMA_BASE_URL}
+##      chat:
+##        options:
+##          model: llama3
+#
+#    google:
+#      genai:
+#        api-key: ${GEMINI_API_KEY}
+#        chat:
+#          options:
+#            model: ${GEMINI_MODEL}
+
 
 server:
   port: ${PORT:8080}
